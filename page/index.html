@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <title>agent-purge</title>
+  <style>
+    html, body { height: 100%; margin: 0; }
+    body { display: grid; place-items: center; font: 13px/1.7 system-ui, sans-serif; color: #57606a; }
+    #said { max-width: 42em; text-align: center; }
+    #retry { display: none; margin-left: .5em; padding: 2px 12px; font: inherit; cursor: pointer; }
+  </style>
+  <script src="_magpie/bridge.js"></script>
+  <script src="boot.js" defer></script>
+</head>
+<body>
+  <p id="said">正在打开 agent-purge 控制台…<button id="retry" type="button">重试</button></p>
+</body>
+</html>

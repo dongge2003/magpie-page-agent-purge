@@ -1,0 +1,42 @@
+{
+  "name": "magpie-page-agent-purge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "在 magpie 窗口里显示 agent-purge 控制台（npx agent-purge web）的运行界面",
+  "main": "./index.mjs",
+  "files": [
+    "index.mjs",
+    "lib",
+    "page",
+    "README.md"
+  ],
+  "keywords": [
+    "magpie",
+    "magpie-page",
+    "magpie-plugin",
+    "agent-purge"
+  ],
+  "license": "MIT",
+  "magpie": {
+    "name": "agent-purge 控制台",
+    "page": {
+      "title": "agent-purge",
+      "titles": {
+        "zh": "agent-purge 控制台",
+        "zh-TW": "agent-purge 控制台"
+      },
+      "file": "page/index.html",
+      "icon": "page/icon.svg",
+      "service": {
+        "port": 7797,
+        "option": "port"
+      }
+    },
+    "options": {
+      "port": 7797,
+      "upstreamPort": 7788,
+      "autoStart": false
+    }
+  }
+}
