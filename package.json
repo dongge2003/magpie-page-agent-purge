@@ -1,6 +1,6 @@
 {
   "name": "magpie-page-agent-purge",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "在 magpie 窗口里显示 agent-purge 控制台（npx agent-purge web）的运行界面",

@@ -2,6 +2,9 @@
 // 显示 agent-purge 是否安装、是否正在运行、当前版本；并负责「启动 / 停止」按钮。
 (() => {
   const installEl = document.getElementById("__ap_status_install");
+  const installSepEl = document.getElementById("__ap_status_install_sep");
+  const launchEl = document.getElementById("__ap_status_launch");
+  const launchSepEl = document.getElementById("__ap_status_launch_sep");
   const runEl = document.getElementById("__ap_status_run");
   const versionEl = document.getElementById("__ap_status_version");
   const actionEl = document.getElementById("__ap_status_action");
@@ -16,15 +19,31 @@
     el.className = on ? "__ap_on" : "__ap_off";
   }
 
+  function show(el, visible) {
+    if (el) el.hidden = !visible;
+  }
+
   function paint(s) {
     if (!s || typeof s !== "object") return;
     current = s;
-    setText(installEl, s.installed ? "已安装" : (s.npx ? "未安装（可用 npx）" : "未安装"), !!(s.installed || s.npx));
-    setText(runEl, s.running ? "正在运行" : "未运行", !!s.running);
+    const running = !!s.running;
+    // 运行时不再显示安装状态那一格；只有确实是 npx 启动的，才显示「通过 npx 启动」。
+    if (running) {
+      show(installEl, false);
+      show(installSepEl, false);
+    } else {
+      show(installEl, true);
+      show(installSepEl, true);
+      setText(installEl, s.installed ? "已安装" : (s.npx ? "未安装（可用 npx）" : "未安装"), !!(s.installed || s.npx));
+    }
+    const viaNpx = running && s.launch === "npx";
+    show(launchEl, viaNpx);
+    show(launchSepEl, viaNpx);
+    setText(runEl, running ? "正在运行" : "未运行", running);
     const v = s.version || s.runningVersion || "";
     versionEl.textContent = v ? "v" + v : "—";
     if (actionEl) {
-      actionEl.textContent = s.running ? "停止" : "启动";
+      actionEl.textContent = running ? "停止" : "启动";
       actionEl.disabled = busy || (!s.installed && !s.npx && !s.running);
     }
   }
